@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ahmedtamer.dev'),
+  metadataBase: new URL('https://atamer7112002.github.io'),
   title: 'Ahmed Tamer — Mobile Software Engineer',
   description: 'Ahmed Tamer is a Mobile Software Engineer building reliable, production-grade Flutter applications for Android and iOS.',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/flutter_portfolio/' },
   openGraph: {
     title: 'Ahmed Tamer — Mobile Software Engineer',
     description: 'Production mobile apps, thoughtful architecture, and smooth delivery.',
-    url: '/',
+    url: '/flutter_portfolio/',
     siteName: 'Ahmed Tamer',
     type: 'website',
   },

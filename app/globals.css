@@ -106,3 +106,28 @@ body{overflow-x:hidden}
 .project-screenshots a:only-child {
   grid-column: 1 / -1;
 }
+
+.project-highlights {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.project-highlights li + li {
+  margin-top: 6px;
+}
+
+.timeline-ref {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.timeline-ref::after {
+  display: none;
+}
+
+.journey-card {
+  min-height: 0;
+}
