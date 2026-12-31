@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-const links = [['What I Build', 'services'], ['Selected Work', 'projects-flow'], ['My Journey', 'experience'], ['Credentials', 'credentials']];
+const links = [['What I Build', 'services'], ['Selected Work', 'projects-flow'], ['My Journey', 'experience'], ['Skills', 'skills'], ['Credentials', 'credentials']];
 
 export function Header() {
   const [open, setOpen] = useState(false);
