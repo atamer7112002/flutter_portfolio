@@ -1,22 +1,35 @@
 import type { Metadata } from 'next';
+import { profile } from '../data/site';
 import './globals.css';
 
+const title = `${profile.name} | ${profile.role}`;
+const description = 'Flutter developer building and shipping Android and iOS apps across travel and B2B commerce.';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://atamer7112002.github.io'),
-  title: 'Ahmed Tamer — Mobile Software Engineer',
-  description: 'Ahmed Tamer is a Mobile Software Engineer building reliable, production-grade Flutter applications for Android and iOS.',
-  alternates: { canonical: '/flutter_portfolio/' },
+  metadataBase: new URL(profile.portfolio),
+  title,
+  description,
+  alternates: { canonical: profile.portfolio },
   openGraph: {
-    title: 'Ahmed Tamer — Mobile Software Engineer',
-    description: 'Production mobile apps, thoughtful architecture, and smooth delivery.',
-    url: '/flutter_portfolio/',
-    siteName: 'Ahmed Tamer',
+    title,
+    description,
+    url: profile.portfolio,
+    siteName: profile.name,
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'Ahmed Tamer — Mobile Software Engineer', description: 'Production mobile apps, thoughtful architecture, and smooth delivery.' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Ahmed Tamer', jobTitle: 'Mobile Software Engineer', email: 'a.tamer7112002@gmail.com', url: 'https://linkedin.com/in/a7medtamer7', sameAs: ['https://github.com/atamer7112002', 'https://linkedin.com/in/a7medtamer7'] };
+  const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: profile.role,
+    email: profile.email,
+    url: profile.portfolio,
+    sameAs: [profile.github, profile.linkedin],
+  };
+
   return <html lang="en" suppressHydrationWarning><body suppressHydrationWarning>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} /></body></html>;
 }
