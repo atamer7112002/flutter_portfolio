@@ -143,7 +143,8 @@ main section[id] {
 }
 
 @keyframes skill-pop {
-  from { opacity: 0; translate: 0 9px; scale: .92; }
+  0% { opacity: 0; translate: 0 22px; scale: .78; }
+  70% { opacity: 1; translate: 0 -3px; scale: 1.04; }
   to { opacity: 1; translate: 0 0; scale: 1; }
 }
 
@@ -167,18 +168,17 @@ main section[id] {
     animation-delay: 80ms;
   }
 
-  .toolkit-group.motion-enter em,
-  #skills:target .toolkit-group em {
-    animation: skill-pop 430ms cubic-bezier(.2, .75, .25, 1) var(--skill-delay, 0ms) backwards;
+  .toolkit-group.skills-in-view em {
+    animation: skill-pop 660ms cubic-bezier(.2, .75, .25, 1) var(--skill-delay, 100ms) backwards;
   }
 
-  .toolkit-group em:nth-child(2) { --skill-delay: 40ms; }
-  .toolkit-group em:nth-child(3) { --skill-delay: 80ms; }
-  .toolkit-group em:nth-child(4) { --skill-delay: 120ms; }
-  .toolkit-group em:nth-child(5) { --skill-delay: 160ms; }
-  .toolkit-group em:nth-child(6) { --skill-delay: 200ms; }
-  .toolkit-group em:nth-child(7) { --skill-delay: 240ms; }
-  .toolkit-group em:nth-child(8) { --skill-delay: 280ms; }
+  .toolkit-group em:nth-child(2) { --skill-delay: 185ms; }
+  .toolkit-group em:nth-child(3) { --skill-delay: 270ms; }
+  .toolkit-group em:nth-child(4) { --skill-delay: 355ms; }
+  .toolkit-group em:nth-child(5) { --skill-delay: 440ms; }
+  .toolkit-group em:nth-child(6) { --skill-delay: 525ms; }
+  .toolkit-group em:nth-child(7) { --skill-delay: 610ms; }
+  .toolkit-group em:nth-child(8) { --skill-delay: 695ms; }
 
   .toolkit-group em {
     transition: translate 180ms ease, background-color 180ms ease,
@@ -211,7 +211,10 @@ main section[id] {
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .toolkit-group em:hover,
+  .toolkit-group em:hover {
+    translate: 0 -5px;
+  }
+
   .project-screenshots a:hover img,
   .project-links a:hover svg,
   .ref-pill:hover b {

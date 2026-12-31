@@ -20,9 +20,13 @@ export function Reveal({ children }: { children: React.ReactNode }) {
     const root = ref.current;
     if (!root || !('IntersectionObserver' in window)) return;
 
-    // Items already on screen, including direct anchor visits, stay readable on load.
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
+        if (target.matches('.toolkit-group')) {
+          target.classList.toggle('skills-in-view', isIntersecting);
+          continue;
+        }
+
         if (!isIntersecting) continue;
         target.classList.add('motion-enter');
         observer.unobserve(target);
@@ -30,7 +34,7 @@ export function Reveal({ children }: { children: React.ReactNode }) {
     }, { threshold: 0.12 });
 
     for (const target of root.querySelectorAll(revealTargets)) {
-      if (target.getBoundingClientRect().top >= window.innerHeight) observer.observe(target);
+      observer.observe(target);
     }
 
     return () => observer.disconnect();
